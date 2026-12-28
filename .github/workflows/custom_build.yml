@@ -17,7 +17,7 @@ All jobs
 Run details
 Workflow file for this run
 .github/workflows/custom_build.yml at 49c54d3
- name: custom-build
+ name: custom-build.yml
 run-name: Custom Build Loop (${{ github.ref_name }})
 # Manual alternative to the original scheduled workflow.
 on:
