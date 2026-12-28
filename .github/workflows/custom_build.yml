@@ -1,23 +1,4 @@
-Skip to content
-figureskatemom-org
-LoopWorkspace
-Repository navigation
-Code
-Pull requests
-Agents
-Actions
-Projects
-Security and quality
-Insights
-Settings
-custom-build
- 
-Custom Build Loop (main) #5
-All jobs
-Run details
-Workflow file for this run
-.github/workflows/custom_build.yml at 49c54d3
- name: custom-build.yml
+name: custom-build
 run-name: Custom Build Loop (${{ github.ref_name }})
 # Manual alternative to the original scheduled workflow.
 on:
@@ -81,7 +62,7 @@ jobs:
           [[ "$FASTLANE_KEY_ID" =~ ^[A-Z0-9]{10}$ ]] || { echo "::error::Invalid FASTLANE_KEY_ID format."; exit 1; }
           [[ "$FASTLANE_ISSUER_ID" =~ ^\{?[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}\}?$ ]] || { echo "::error::Invalid FASTLANE_ISSUER_ID format."; exit 1; }
           printf '%s\n' "$FASTLANE_KEY" | openssl pkcs8 -nocrypt >/dev/null
-          
+      
       - name: Checkout selected revision and submodules
         uses: actions/checkout@v5
         with:
